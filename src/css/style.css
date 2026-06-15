@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #0F766E;
+  --color-brand-secondary: #14B8A6;
+  --color-brand-accent: #F59E0B;
+  --color-brand-bg: #FFFFFF;
+  --color-brand-gray: #F8FAFC;
+  --color-brand-text: #0F172A;
+  
+  --font-sans: 'Inter', sans-serif;
+}
+
+/* Animations */
+@keyframes float {
+	0% {
+		transform: translateY(0px);
+	}
+	50% {
+		transform: translateY(-10px);
+	}
+	100% {
+		transform: translateY(0px);
+	}
+}
+
+@keyframes pulse-slow {
+	0%, 100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: .7;
+	}
+}
+
+@utility animate-float {
+	animation: float 6s ease-in-out infinite;
+}
+
+@utility animate-pulse-slow {
+	animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+body {
+    @apply bg-brand-bg text-brand-text font-sans antialiased overflow-x-hidden;
+}
+
+/* Base transitions */
+.transition-base {
+    @apply transition-all duration-300 ease-in-out;
+}
+
+/* Navbar Scrolled State */
+.navbar-scrolled {
+    @apply bg-white/90 backdrop-blur-md shadow-sm py-3;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Parallax Base */
+.parallax-section {
+    position: relative;
+    overflow: hidden;
+    /* To handle parallax we will use a simple CSS transform or just background-attachment: fixed */
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Glassmorphism utility */
+.glass {
+    @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-xl;
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Psico Recomeço Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="/src/css/style.css">
+</head>
+<body class="bg-brand-gray flex items-center justify-center min-h-screen">
+    <div class="bg-white p-8 md:p-12 rounded-3xl shadow-xl w-full max-w-md border border-slate-100">
+        <div class="flex justify-center mb-6">
+            <img src="/logo.jpeg" alt="Logo" class="w-16 h-16 object-cover rounded-full shadow-sm">
+        </div>
+        <h1 class="text-2xl font-bold text-center text-brand-text mb-2">Acesso Restrito</h1>
+        <p class="text-center text-slate-500 mb-8">Introduza as suas credenciais para aceder ao dashboard.</p>
+        
+        <form id="login-form" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Usuário</label>
+                <div class="relative">
+                    <i class="ph ph-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                    <input type="text" id="username" required class="w-full pl-12 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors">
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Senha</label>
+                <div class="relative">
+                    <i class="ph ph-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-lg"></i>
+                    <input type="password" id="password" required class="w-full pl-12 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors">
+                </div>
+            </div>
+            
+            <div id="login-error" class="hidden text-red-500 text-sm font-medium text-center bg-red-50 py-2 rounded-lg">Credenciais inválidas</div>
+
+            <button type="submit" class="w-full bg-brand-primary hover:bg-brand-secondary text-white font-bold py-4 rounded-xl transition-base mt-4 shadow-lg shadow-brand-primary/30">
+                Entrar
+            </button>
+            <div class="mt-4 text-center">
+                <a href="/index.html" class="text-sm text-brand-secondary hover:text-brand-primary transition-colors flex items-center justify-center gap-1">
+                    <i class="ph ph-arrow-left"></i> Voltar ao site
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            
+            if (user === 'admin' && pass === '123456') {
+                localStorage.setItem('psico_admin_auth', 'true');
+                window.location.href = '/admin.html';
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

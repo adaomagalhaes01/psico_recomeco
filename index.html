@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psico Recomeço - Desenvolvimento Humano e Inclusão</title>
+    <meta name="description" content="Promovemos inclusão, autonomia e qualidade de vida através de acompanhamento psicológico, educacional e terapêutico especializado.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind / Custom CSS -->
+    <link rel="stylesheet" href="/src/css/style.css">
+</head>
+<body class="relative">
+    
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 py-5 transition-base">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="#" class="flex items-center gap-3">
+                    <img src="/logo.jpeg" alt="Logo Psico Recomeço" class="h-10 w-10 object-cover rounded-full shadow-sm">
+                    <span class="font-bold text-2xl text-brand-primary tracking-tight">Psico Recomeço</span>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-brand-text hover:text-brand-primary font-medium transition-base">Início</a>
+                    <a href="#sobre" class="text-brand-text hover:text-brand-primary font-medium transition-base">Sobre</a>
+                    <a href="#servicos" class="text-brand-text hover:text-brand-primary font-medium transition-base">Serviços</a>
+                    <a href="#especialistas" class="text-brand-text hover:text-brand-primary font-medium transition-base">Especialistas</a>
+                    <a href="#programas" class="text-brand-text hover:text-brand-primary font-medium transition-base">Programas</a>
+                    <a href="#contactos" class="text-brand-text hover:text-brand-primary font-medium transition-base">Contactos</a>
+                    <button onclick="openModal()" class="bg-brand-primary hover:bg-brand-secondary text-white px-6 py-2.5 rounded-full font-medium transition-base shadow-lg shadow-brand-primary/30">Marcar Consulta</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-brand-text focus:outline-none">
+                    <i class="ph ph-list text-3xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 z-40 bg-black/50 opacity-0 pointer-events-none transition-base">
+        <div id="mobile-drawer-content" class="absolute right-0 top-0 bottom-0 w-64 bg-white shadow-xl transform translate-x-full transition-transform duration-300 ease-in-out p-6 flex flex-col gap-6">
+            <div class="flex justify-end">
+                <button id="close-drawer-btn" class="text-brand-text focus:outline-none">
+                    <i class="ph ph-x text-3xl"></i>
+                </button>
+            </div>
+            <a href="#inicio" class="text-lg font-medium text-brand-text hover:text-brand-primary">Início</a>
+            <a href="#sobre" class="text-lg font-medium text-brand-text hover:text-brand-primary">Sobre</a>
+            <a href="#servicos" class="text-lg font-medium text-brand-text hover:text-brand-primary">Serviços</a>
+            <a href="#especialistas" class="text-lg font-medium text-brand-text hover:text-brand-primary">Especialistas</a>
+            <a href="#programas" class="text-lg font-medium text-brand-text hover:text-brand-primary">Programas</a>
+            <a href="#contactos" class="text-lg font-medium text-brand-text hover:text-brand-primary">Contactos</a>
+            <button onclick="openModal()" class="bg-brand-primary text-white w-full py-3 rounded-full font-medium mt-4">Marcar Consulta</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-brand-gray">
+        <!-- Parallax BG Elements -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-primary/10 blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-brand-accent/10 blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right" data-aos-duration="1000">
+                    <span class="inline-block py-1 px-3 rounded-full bg-brand-secondary/20 text-brand-primary font-semibold text-sm mb-6 border border-brand-secondary/30">Referência em Inclusão</span>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold text-brand-text leading-tight mb-6">
+                        Desenvolvimento <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">Sem Limites</span>
+                    </h1>
+                    <p class="text-lg lg:text-xl text-slate-600 mb-8 max-w-lg leading-relaxed">
+                        Promovemos inclusão, autonomia e qualidade de vida através de acompanhamento psicológico, educacional e terapêutico especializado.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="openModal()" class="bg-brand-primary hover:bg-brand-secondary text-white px-8 py-4 rounded-full font-semibold transition-base shadow-xl shadow-brand-primary/30 flex items-center gap-2">
+                            Agendar Consulta <i class="ph ph-arrow-right"></i>
+                        </button>
+                        <a href="#servicos" class="bg-white hover:bg-slate-50 text-brand-text border border-slate-200 px-8 py-4 rounded-full font-semibold transition-base flex items-center gap-2">
+                            Conhecer Serviços
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="relative" data-aos="fade-left" data-aos-duration="1000">
+                    <!-- This will hold the generated image -->
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] lg:aspect-square">
+                        <img src="/hero-image.jpg" alt="Criança com Síndrome de Down e Especialista" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    </div>
+                    
+                    <!-- Floating Elements -->
+                    <div class="absolute -left-8 top-1/4 glass p-4 rounded-2xl animate-float">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-brand-accent/20 p-2 rounded-lg text-brand-accent">
+                                <i class="ph-fill ph-heart text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Acolhimento</p>
+                                <p class="font-bold text-brand-text">Humanizado</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="absolute -right-8 bottom-1/4 glass p-4 rounded-2xl animate-float" style="animation-delay: 1s;">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-brand-primary/20 p-2 rounded-lg text-brand-primary">
+                                <i class="ph-fill ph-star text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-medium">Especialistas</p>
+                                <p class="font-bold text-brand-text">+20 Profissionais</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Cards (4 Services) -->
+    <section class="relative z-20 -mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6">
+            <!-- Card 1 -->
+            <div class="glass p-6 rounded-2xl flex flex-col items-center text-center hover:-translate-y-2 transition-base" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-14 h-14 bg-brand-primary/10 rounded-full flex items-center justify-center text-brand-primary mb-4">
+                    <i class="ph ph-brain text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-brand-text mb-2">Psicologia</h3>
+                <p class="text-sm text-slate-500">Apoio emocional e cognitivo.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="glass p-6 rounded-2xl flex flex-col items-center text-center hover:-translate-y-2 transition-base" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-14 h-14 bg-brand-secondary/10 rounded-full flex items-center justify-center text-brand-secondary mb-4">
+                    <i class="ph ph-chats text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-brand-text mb-2">Terapia da Fala</h3>
+                <p class="text-sm text-slate-500">Comunicação e linguagem.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="glass p-6 rounded-2xl flex flex-col items-center text-center hover:-translate-y-2 transition-base" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-14 h-14 bg-brand-accent/10 rounded-full flex items-center justify-center text-brand-accent mb-4">
+                    <i class="ph ph-person-arms-spread text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-brand-text mb-2">Fisioterapia</h3>
+                <p class="text-sm text-slate-500">Desenvolvimento motor.</p>
+            </div>
+            <!-- Card 4 -->
+            <div class="glass p-6 rounded-2xl flex flex-col items-center text-center hover:-translate-y-2 transition-base" data-aos="fade-up" data-aos-delay="400">
+                <div class="w-14 h-14 bg-brand-primary/10 rounded-full flex items-center justify-center text-brand-primary mb-4">
+                    <i class="ph ph-puzzle-piece text-3xl"></i>
+                </div>
+                <h3 class="font-bold text-brand-text mb-2">Terapia Ocupacional</h3>
+                <p class="text-sm text-slate-500">Autonomia nas rotinas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre o Consultório -->
+    <section id="sobre" class="py-24 bg-white overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="relative" data-aos="fade-right">
+                    <div class="absolute -inset-4 bg-brand-secondary/10 rounded-3xl transform rotate-3"></div>
+                    <img src="/logo.jpeg" alt="Psico Recomeço" class="relative rounded-3xl shadow-xl w-full object-cover aspect-video">
+                </div>
+                <div data-aos="fade-left">
+                    <h2 class="text-brand-secondary font-bold tracking-wide uppercase text-sm mb-3">Sobre Nós</h2>
+                    <h3 class="text-4xl font-extrabold text-brand-text mb-6">Uma Abordagem Integrada e Humanizada</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        No Psico Recomeço, acreditamos que cada indivíduo possui um potencial único. Nossa equipe multidisciplinar trabalha em conjunto para criar planos de desenvolvimento personalizados, focando nas habilidades, autonomia e bem-estar de pessoas com Síndrome de Down e outras necessidades.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mt-10">
+                        <div class="border-l-4 border-brand-primary pl-4">
+                            <p class="text-4xl font-black text-brand-text mb-1">1000+</p>
+                            <p class="text-sm text-slate-500 font-medium">Sessões Realizadas</p>
+                        </div>
+                        <div class="border-l-4 border-brand-secondary pl-4">
+                            <p class="text-4xl font-black text-brand-text mb-1">500+</p>
+                            <p class="text-sm text-slate-500 font-medium">Famílias Apoiadas</p>
+                        </div>
+                        <div class="border-l-4 border-brand-accent pl-4">
+                            <p class="text-4xl font-black text-brand-text mb-1">20+</p>
+                            <p class="text-sm text-slate-500 font-medium">Especialistas</p>
+                        </div>
+                        <div class="border-l-4 border-brand-primary pl-4">
+                            <p class="text-4xl font-black text-brand-text mb-1">95%</p>
+                            <p class="text-sm text-slate-500 font-medium">Satisfação</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="py-24 bg-brand-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <h2 class="text-brand-primary font-bold tracking-wide uppercase text-sm mb-3">O Que Fazemos</h2>
+                <h3 class="text-4xl font-extrabold text-brand-text mb-6">Nossos Serviços Especializados</h3>
+                <p class="text-slate-600 text-lg">Áreas de intervenção pensadas para o desenvolvimento global, num ambiente seguro e estimulante.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Serviço Cards -->
+                <script>
+                    const servicos = [
+                        { icon: 'brain', title: 'Psicologia', desc: 'Acompanhamento para desenvolvimento emocional e comportamental.' },
+                        { icon: 'video-camera', title: 'Telepsicologia', desc: 'Sessões online mantendo a proximidade e a qualidade do atendimento.' },
+                        { icon: 'chats', title: 'Terapia da Fala', desc: 'Intervenção nas perturbações da comunicação, linguagem e fala.' },
+                        { icon: 'person-arms-spread', title: 'Fisioterapia', desc: 'Otimização da função motora, equilíbrio e coordenação.' },
+                        { icon: 'puzzle-piece', title: 'Terapia Ocupacional', desc: 'Promoção da autonomia nas atividades de vida diária.' },
+                        { icon: 'books', title: 'Psicopedagogia', desc: 'Apoio nos processos de aprendizagem e estratégias de estudo.' },
+                        { icon: 'apple', title: 'Nutrição', desc: 'Planos alimentares adequados às necessidades de cada fase.' },
+                        { icon: 'users-three', title: 'Workshops', desc: 'Sessões formativas para pais, familiares e cuidadores.' },
+                        { icon: 'backpack', title: 'Apoio Escolar', desc: 'Acompanhamento nas tarefas escolares e integração.' }
+                    ];
+                    
+                    servicos.forEach((s, i) => {
+                        document.write(`
+                            <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-base hover:-translate-y-2 border border-slate-100" data-aos="fade-up" data-aos-delay="${(i%3)*100}">
+                                <div class="w-16 h-16 bg-brand-gray rounded-xl flex items-center justify-center text-brand-primary mb-6">
+                                    <i class="ph ph-${s.icon} text-4xl"></i>
+                                </div>
+                                <h4 class="text-xl font-bold text-brand-text mb-3">${s.title}</h4>
+                                <p class="text-slate-600 mb-6">${s.desc}</p>
+                                <button onclick="openModal()" class="text-brand-secondary font-semibold hover:text-brand-primary flex items-center gap-2 transition-base">
+                                    Saber Mais <i class="ph ph-arrow-right"></i>
+                                </button>
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+        </div>
+    </section>
+
+    </section>
+
+    <!-- Especialistas -->
+    <section id="especialistas" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <h2 class="text-brand-secondary font-bold tracking-wide uppercase text-sm mb-3">Nossa Equipe</h2>
+                <h3 class="text-4xl font-extrabold text-brand-text mb-6">Conheça Nossos Especialistas</h3>
+                <p class="text-slate-600 text-lg">Profissionais altamente qualificados e dedicados ao desenvolvimento humano.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Especialista 1 -->
+                <div class="group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden rounded-3xl mb-6 aspect-[4/5] shadow-lg">
+                        <img src="/Florinda Cambuta.jpeg" alt="Florinda Cambuta" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-text/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <button onclick="openModal()" class="w-full bg-brand-primary text-white py-3 rounded-full font-medium hover:bg-brand-secondary transition-base">Marcar Consulta</button>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-xl font-bold text-brand-text">Florinda Cambuta</h4>
+                        <p class="text-brand-secondary font-medium mb-2">Psicóloga Clínica</p>
+                        <p class="text-sm text-slate-500">10+ anos de experiência</p>
+                    </div>
+                </div>
+
+                <!-- Especialista 2 -->
+                <div class="group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden rounded-3xl mb-6 aspect-[4/5] shadow-lg">
+                        <img src="/Jullieta Claudia da Silva.jpeg" alt="Jullieta Claudia da Silva" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-text/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <button onclick="openModal()" class="w-full bg-brand-primary text-white py-3 rounded-full font-medium hover:bg-brand-secondary transition-base">Marcar Consulta</button>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-xl font-bold text-brand-text">Jullieta Claudia da Silva</h4>
+                        <p class="text-brand-secondary font-medium mb-2">Terapia da Fala</p>
+                        <p class="text-sm text-slate-500">8 anos de experiência</p>
+                    </div>
+                </div>
+
+                <!-- Especialista 3 -->
+                <div class="group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden rounded-3xl mb-6 aspect-[4/5] shadow-lg">
+                        <img src="/Regina Wele .jpeg" alt="Regina Wele" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-text/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <button onclick="openModal()" class="w-full bg-brand-primary text-white py-3 rounded-full font-medium hover:bg-brand-secondary transition-base">Marcar Consulta</button>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-xl font-bold text-brand-text">Regina Wele</h4>
+                        <p class="text-brand-secondary font-medium mb-2">Fisioterapeuta</p>
+                        <p class="text-sm text-slate-500">12 anos de experiência</p>
+                    </div>
+                </div>
+
+                <!-- Especialista 4 -->
+                <div class="group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative overflow-hidden rounded-3xl mb-6 aspect-[4/5] shadow-lg">
+                        <img src="/Teresa Magalhães Amaro.jpeg" alt="Teresa Magalhães Amaro" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-text/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                            <button onclick="openModal()" class="w-full bg-brand-primary text-white py-3 rounded-full font-medium hover:bg-brand-secondary transition-base">Marcar Consulta</button>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="text-xl font-bold text-brand-text">Teresa Magalhães Amaro</h4>
+                        <p class="text-brand-secondary font-medium mb-2">Psicopedagoga</p>
+                        <p class="text-sm text-slate-500">15 anos de experiência</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jornada do Desenvolvimento -->
+    <section class="py-24 bg-brand-text text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMCIgcj0iMiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==')]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <h2 class="text-brand-accent font-bold tracking-wide uppercase text-sm mb-3">O Nosso Processo</h2>
+                <h3 class="text-4xl font-extrabold mb-6">Jornada do Desenvolvimento</h3>
+                <p class="text-slate-300 text-lg">Um caminho estruturado e acompanhado para garantir os melhores resultados.</p>
+            </div>
+
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-brand-primary/30"></div>
+                
+                <script>
+                    const jornada = [
+                        { step: '1', title: 'Avaliação Inicial', desc: 'Identificação das necessidades, potenciais e desafios através de uma equipa multidisciplinar.' },
+                        { step: '2', title: 'Plano Terapêutico', desc: 'Elaboração de um plano personalizado e focado em objetivos claros e alcançáveis.' },
+                        { step: '3', title: 'Acompanhamento', desc: 'Sessões regulares com os especialistas indicados no plano de intervenção.' },
+                        { step: '4', title: 'Evolução', desc: 'Reavaliações periódicas para medir progressos e ajustar estratégias.' },
+                        { step: '5', title: 'Inclusão Social', desc: 'Apoio na integração escolar, social e familiar, promovendo a autonomia plena.' }
+                    ];
+
+                    jornada.forEach((item, index) => {
+                        const isLeft = index % 2 === 0;
+                        document.write(`
+                            <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse mb-12 last:mb-0 group" data-aos="fade-up">
+                                <!-- Marker -->
+                                <div class="hidden md:flex absolute left-1/2 transform -translate-x-1/2 w-12 h-12 bg-brand-text border-4 border-brand-primary rounded-full items-center justify-center text-xl font-bold text-white z-10 group-hover:bg-brand-primary transition-colors duration-300">
+                                    ${item.step}
+                                </div>
+                                
+                                <!-- Content -->
+                                <div class="w-full md:w-[45%] ${isLeft ? 'md:pr-12 md:text-right' : 'md:pl-12'}">
+                                    <div class="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-2xl hover:bg-white/10 transition-colors duration-300">
+                                        <div class="md:hidden w-10 h-10 bg-brand-primary rounded-full flex items-center justify-center text-white font-bold mb-4">${item.step}</div>
+                                        <h4 class="text-2xl font-bold text-brand-secondary mb-3">${item.title}</h4>
+                                        <p class="text-slate-300">${item.desc}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Banner -->
+    <section class="py-32 bg-fixed bg-center bg-cover relative" style="background-image: url('/family_banner.jpg');">
+        <div class="absolute inset-0 bg-brand-primary/80 mix-blend-multiply"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center" data-aos="zoom-in">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-8 leading-tight">
+                Cada Recomeço é uma Nova <span class="text-brand-accent">Oportunidade para Crescer</span>
+            </h2>
+            <p class="text-xl text-white/90 mb-10 max-w-2xl mx-auto">
+                Estamos aqui para apoiar a sua família em cada passo desta jornada extraordinária.
+            </p>
+            <button onclick="openModal()" class="bg-brand-accent hover:bg-yellow-400 text-brand-text px-10 py-4 rounded-full font-bold text-lg transition-base shadow-2xl shadow-brand-accent/40">
+                Agendar Consulta Hoje
+            </button>
+        </div>
+    </section>
+
+    </section>
+
+    <!-- Área da Família e Portal Educacional -->
+    <section id="programas" class="py-24 bg-brand-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Área da Família -->
+                <div data-aos="fade-right">
+                    <h3 class="text-3xl font-bold text-brand-text mb-8 flex items-center gap-3">
+                        <i class="ph ph-users text-brand-primary"></i> Área da Família
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-base border border-slate-100 flex gap-4">
+                            <div class="bg-brand-primary/10 p-3 rounded-lg text-brand-primary h-fit">
+                                <i class="ph ph-book-open text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-text mb-1">Guias para Pais</h4>
+                                <p class="text-slate-500 text-sm">Materiais práticos para o dia a dia e compreensão do desenvolvimento.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-base border border-slate-100 flex gap-4">
+                            <div class="bg-brand-secondary/10 p-3 rounded-lg text-brand-secondary h-fit">
+                                <i class="ph ph-clock text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-text mb-1">Rotinas Diárias</h4>
+                                <p class="text-slate-500 text-sm">Estratégias para estruturar o dia e promover a autonomia em casa.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-base border border-slate-100 flex gap-4">
+                            <div class="bg-brand-accent/10 p-3 rounded-lg text-brand-accent h-fit">
+                                <i class="ph ph-chats-circle text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-text mb-1">Comunicação Familiar</h4>
+                                <p class="text-slate-500 text-sm">Técnicas para melhorar a interação e a expressão de sentimentos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portal Educacional -->
+                <div data-aos="fade-left">
+                    <h3 class="text-3xl font-bold text-brand-text mb-8 flex items-center gap-3">
+                        <i class="ph ph-graduation-cap text-brand-secondary"></i> Portal Educacional
+                    </h3>
+                    <div class="bg-white rounded-3xl p-8 shadow-lg border border-slate-100 h-full flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-brand-secondary/5 rounded-bl-full"></div>
+                        <div>
+                            <p class="text-slate-600 mb-8 relative z-10">
+                                Recursos exclusivos para potenciar a aprendizagem e apoiar educadores no processo de inclusão escolar.
+                            </p>
+                            <ul class="space-y-4 mb-8 relative z-10">
+                                <li class="flex items-center gap-3 text-brand-text font-medium">
+                                    <i class="ph-fill ph-check-circle text-brand-secondary"></i> Materiais de Apoio Adaptados
+                                </li>
+                                <li class="flex items-center gap-3 text-brand-text font-medium">
+                                    <i class="ph-fill ph-check-circle text-brand-secondary"></i> Planos Educativos Individuais
+                                </li>
+                                <li class="flex items-center gap-3 text-brand-text font-medium">
+                                    <i class="ph-fill ph-check-circle text-brand-secondary"></i> Formação para Educadores
+                                </li>
+                            </ul>
+                        </div>
+                        <button class="w-full py-4 rounded-xl font-bold text-brand-primary bg-brand-primary/10 hover:bg-brand-primary hover:text-white transition-base">
+                            Aceder ao Portal
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ e Contactos -->
+    <section id="contactos" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                
+                <!-- FAQ Accordion -->
+                <div data-aos="fade-right">
+                    <h2 class="text-3xl font-extrabold text-brand-text mb-8">Dúvidas Frequentes</h2>
+                    <div class="space-y-4" id="faq-container">
+                        <!-- FAQ Items via JS -->
+                    </div>
+                    <script>
+                        const faqs = [
+                            { q: 'Como é feita a primeira consulta?', a: 'A avaliação inicial é realizada por uma equipa multidisciplinar que analisa as necessidades específicas e elabora um plano de intervenção.' },
+                            { q: 'Realizam atendimentos online?', a: 'Sim, dispomos de serviços de Telepsicologia e algumas sessões de acompanhamento que podem ser realizadas à distância com a mesma eficácia.' },
+                            { q: 'Qual a duração das terapias?', a: 'A duração varia consoante o plano terapêutico delineado, sendo reavaliado periodicamente com a família.' },
+                            { q: 'Apoiam na inclusão escolar?', a: 'Com certeza. Trabalhamos em estreita colaboração com as escolas para adaptar materiais e estratégias de ensino.' }
+                        ];
+                        
+                        const container = document.getElementById('faq-container');
+                        faqs.forEach((faq, i) => {
+                            container.innerHTML += `
+                                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                                    <button class="w-full text-left p-5 bg-slate-50 hover:bg-brand-gray transition-colors flex justify-between items-center font-bold text-brand-text" onclick="toggleFaq(${i})">
+                                        ${faq.q}
+                                        <i class="ph ph-caret-down transform transition-transform" id="faq-icon-${i}"></i>
+                                    </button>
+                                    <div class="p-5 bg-white text-slate-600 hidden" id="faq-content-${i}">
+                                        ${faq.a}
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        function toggleFaq(index) {
+                            const content = document.getElementById(\`faq-content-\${index}\`);
+                            const icon = document.getElementById(\`faq-icon-\${index}\`);
+                            if (content.classList.contains('hidden')) {
+                                content.classList.remove('hidden');
+                                icon.classList.add('rotate-180');
+                            } else {
+                                content.classList.add('hidden');
+                                icon.classList.remove('rotate-180');
+                            }
+                        }
+                    </script>
+                </div>
+
+                <!-- Formulário de Contacto -->
+                <div data-aos="fade-left">
+                    <div class="bg-brand-text p-8 rounded-3xl shadow-xl text-white">
+                        <h2 class="text-3xl font-extrabold mb-2">Fale Connosco</h2>
+                        <p class="text-slate-400 mb-8">Estamos aqui para esclarecer qualquer dúvida.</p>
+                        
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-1">Nome</label>
+                                <input type="text" id="c-nome" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-300 mb-1">Telefone</label>
+                                    <input type="tel" id="c-telefone" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-300 mb-1">Email</label>
+                                    <input type="email" id="c-email" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-300 mb-1">Mensagem</label>
+                                <textarea id="c-mensagem" rows="4" required class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary transition-colors"></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-brand-primary hover:bg-brand-secondary text-white font-bold py-4 rounded-xl transition-base mt-4 shadow-lg shadow-brand-primary/30">
+                                Enviar Mensagem
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 lg:py-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <img src="/logo.jpeg" alt="Logo" class="h-10 w-10 object-cover rounded-full">
+                        <span class="font-bold text-2xl text-white tracking-tight">Psico Recomeço</span>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        Plataforma digital de Inclusão, Reabilitação e Desenvolvimento Humano.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-colors"><i class="ph ph-facebook-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-colors"><i class="ph ph-instagram-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-primary hover:text-white transition-colors"><i class="ph ph-linkedin-logo text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Sobre</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#sobre" class="hover:text-brand-primary transition-colors">A Nossa História</a></li>
+                        <li><a href="#especialistas" class="hover:text-brand-primary transition-colors">Equipa Clínica</a></li>
+                        <li><a href="#programas" class="hover:text-brand-primary transition-colors">O Nosso Método</a></li>
+                        <li><a href="/admin.html" class="hover:text-brand-primary transition-colors">Acesso Restrito</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Serviços</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#servicos" class="hover:text-brand-primary transition-colors">Psicologia</a></li>
+                        <li><a href="#servicos" class="hover:text-brand-primary transition-colors">Terapia da Fala</a></li>
+                        <li><a href="#servicos" class="hover:text-brand-primary transition-colors">Fisioterapia</a></li>
+                        <li><a href="#servicos" class="hover:text-brand-primary transition-colors">Psicopedagogia</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Contactos</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph ph-map-pin text-brand-primary text-xl mt-1"></i>
+                            <span>Av. da Inclusão, 123<br>Luanda, Angola</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph ph-phone text-brand-primary text-xl"></i>
+                            <span>+244 923 000 000</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph ph-envelope-simple text-brand-primary text-xl"></i>
+                            <span>geral@psicorecomeco.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+                <p>&copy; 2026 Psico Recomeço. Todos os direitos reservados.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">Política de Privacidade</a>
+                    <a href="#" class="hover:text-white transition-colors">Termos de Utilização</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-brand-text/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="relative bg-white rounded-3xl w-full max-w-lg mx-4 p-8 shadow-2xl transform transition-all">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-slate-400 hover:text-brand-text">
+                <i class="ph ph-x text-2xl"></i>
+            </button>
+            <h3 class="text-2xl font-extrabold text-brand-text mb-2">Marcar Consulta</h3>
+            <p class="text-slate-500 mb-6">Preencha os dados e entraremos em contacto para confirmar o agendamento.</p>
+            
+            <form id="modal-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Nome Completo</label>
+                    <input type="text" id="m-nome" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Telefone</label>
+                        <input type="tel" id="m-telefone" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                        <input type="email" id="m-email" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Serviço Desejado</label>
+                        <select id="m-servico" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary text-slate-700">
+                            <option value="">Selecione...</option>
+                            <option value="Psicologia">Psicologia</option>
+                            <option value="Terapia da Fala">Terapia da Fala</option>
+                            <option value="Fisioterapia">Fisioterapia</option>
+                            <option value="Psicopedagogia">Psicopedagogia</option>
+                            <option value="Terapia Ocupacional">Terapia Ocupacional</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Data Preferencial</label>
+                        <input type="date" id="m-data" required class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary text-slate-700">
+                    </div>
+                </div>
+                
+                <div id="modal-success" class="hidden bg-emerald-50 text-emerald-600 p-4 rounded-xl text-sm font-medium mt-4 border border-emerald-100 flex items-center gap-2">
+                    <i class="ph-fill ph-check-circle text-lg"></i> Pedido de consulta enviado com sucesso!
+                </div>
+
+                <button type="submit" class="w-full bg-brand-primary hover:bg-brand-secondary text-white font-bold py-4 rounded-xl transition-base mt-6 shadow-lg shadow-brand-primary/30">
+                    Confirmar Marcação
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
